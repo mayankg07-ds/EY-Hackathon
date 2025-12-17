@@ -1,50 +1,5 @@
-Error: Invalid argument provided to Gemini: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
-domain: "googleapis.com"
-metadata {
-  key: "service"
-  value: "generativelanguage.googleapis.com"
-}
-, locale: "en-US"
-message: "API key not valid. Please pass a valid API key."
-]
+Error: 404 models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
 Traceback:
-Traceback (most recent call last):
-  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_google_genai\chat_models.py", line 229, in _achat_with_retry
-    return await generation_method(**kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary_async.py", line 231, in retry_wrapped_func
-    return await retry_target(
-           ^^^^^^^^^^^^^^^^^^^
-    ...<5 lines>...
-    )
-    ^
-  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary_async.py", line 163, in retry_target
-    next_sleep = _retry_error_helper(
-        exc,
-    ...<6 lines>...
-        timeout,
-    )
-  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
-    raise final_exc from source_exc
-  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary_async.py", line 158, in retry_target
-    return await target()
-           ^^^^^^^^^^^^^^
-  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\grpc_helpers_async.py", line 179, in error_remapped_callable
-    await call.wait_for_connection()
-  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\grpc_helpers_async.py", line 80, in wait_for_connection
-    raise exceptions.from_grpc_error(rpc_error) from rpc_error
-google.api_core.exceptions.InvalidArgument: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
-domain: "googleapis.com"
-metadata {
-  key: "service"
-  value: "generativelanguage.googleapis.com"
-}
-, locale: "en-US"
-message: "API key not valid. Please pass a valid API key."
-]
-
-The above exception was the direct cause of the following exception:
-
 Traceback (most recent call last):
   File "C:\Users\Mayank\.gemini\antigravity\scratch\FinAI\backend\app\agents\master_agent.py", line 59, in run
     response = await self.agent_executor.ainvoke({
@@ -129,9 +84,12 @@ Traceback (most recent call last):
              ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\_utils.py", line 99, in inner
     return call(*args, **kwargs)
-  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 400, in <lambda>
-    self._add_action_func(lambda rs: rs.outcome.result())
-                                     ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 420, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 187, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
   File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
     return self.__get_result()
            ~~~~~~~~~~~~~~~~~^^
@@ -140,16 +98,30 @@ Traceback (most recent call last):
   File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\asyncio\__init__.py", line 114, in __call__
     result = await fn(*args, **kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_google_genai\chat_models.py", line 232, in _achat_with_retry
-    raise ChatGoogleGenerativeAIError(
-        f"Invalid argument provided to Gemini: {e}"
-    ) from e
-langchain_google_genai.chat_models.ChatGoogleGenerativeAIError: Invalid argument provided to Gemini: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
-domain: "googleapis.com"
-metadata {
-  key: "service"
-  value: "generativelanguage.googleapis.com"
-}
-, locale: "en-US"
-message: "API key not valid. Please pass a valid API key."
-]
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_google_genai\chat_models.py", line 236, in _achat_with_retry
+    raise e
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_google_genai\chat_models.py", line 229, in _achat_with_retry
+    return await generation_method(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary_async.py", line 231, in retry_wrapped_func
+    return await retry_target(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary_async.py", line 163, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary_async.py", line 158, in retry_target
+    return await target()
+           ^^^^^^^^^^^^^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\grpc_helpers_async.py", line 179, in error_remapped_callable
+    await call.wait_for_connection()
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\grpc_helpers_async.py", line 80, in wait_for_connection
+    raise exceptions.from_grpc_error(rpc_error) from rpc_error
+google.api_core.exceptions.NotFound: 404 models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
