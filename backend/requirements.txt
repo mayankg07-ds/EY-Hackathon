@@ -3,9 +3,11 @@ uvicorn
 sqlalchemy
 pydantic
 pydantic-settings
-langchain
+langchain==0.3.10
 langchain-google-genai
-langchain-community
+langchain-community==0.3.10
+langchain-core==0.3.25
 python-json-logger
 requests
 python-multipart
+email-validator

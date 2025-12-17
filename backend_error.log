@@ -1,0 +1,155 @@
+Error: Invalid argument provided to Gemini: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+Traceback:
+Traceback (most recent call last):
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_google_genai\chat_models.py", line 229, in _achat_with_retry
+    return await generation_method(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary_async.py", line 231, in retry_wrapped_func
+    return await retry_target(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary_async.py", line 163, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary_async.py", line 158, in retry_target
+    return await target()
+           ^^^^^^^^^^^^^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\grpc_helpers_async.py", line 179, in error_remapped_callable
+    await call.wait_for_connection()
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\grpc_helpers_async.py", line 80, in wait_for_connection
+    raise exceptions.from_grpc_error(rpc_error) from rpc_error
+google.api_core.exceptions.InvalidArgument: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mayank\.gemini\antigravity\scratch\FinAI\backend\app\agents\master_agent.py", line 59, in run
+    response = await self.agent_executor.ainvoke({
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    })
+    ^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain\chains\base.py", line 221, in ainvoke
+    raise e
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain\chains\base.py", line 212, in ainvoke
+    await self._acall(inputs, run_manager=run_manager)
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain\agents\agent.py", line 1673, in _acall
+    next_step_output = await self._atake_next_step(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain\agents\agent.py", line 1467, in _atake_next_step
+    [
+    ...<8 lines>...
+    ]
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain\agents\agent.py", line 1495, in _aiter_next_step
+    output = await self._action_agent.aplan(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain\agents\agent.py", line 620, in aplan
+    async for chunk in self.runnable.astream(
+    ...<5 lines>...
+            final_output += chunk
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\runnables\base.py", line 3432, in astream
+    async for chunk in self.atransform(input_aiter(), config, **kwargs):
+        yield chunk
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\runnables\base.py", line 3415, in atransform
+    async for chunk in self._atransform_stream_with_config(
+    ...<5 lines>...
+        yield chunk
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\runnables\base.py", line 2303, in _atransform_stream_with_config
+    chunk: Output = await asyncio.create_task(  # type: ignore[call-arg]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\runnables\base.py", line 3385, in _atransform
+    async for output in final_pipeline:
+        yield output
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\runnables\base.py", line 1455, in atransform
+    async for ichunk in input:
+    ...<14 lines>...
+                final = ichunk
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\runnables\base.py", line 5573, in atransform
+    async for item in self.bound.atransform(
+    ...<4 lines>...
+        yield item
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\runnables\base.py", line 1473, in atransform
+    async for output in self.astream(final, config, **kwargs):
+        yield output
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\language_models\chat_models.py", line 494, in astream
+    raise e
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_core\language_models\chat_models.py", line 472, in astream
+    async for chunk in self._astream(
+    ...<14 lines>...
+            generation += chunk
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_google_genai\chat_models.py", line 1107, in _astream
+    async for chunk in await _achat_with_retry(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    ):
+    ^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_google_genai\chat_models.py", line 238, in _achat_with_retry
+    return await _achat_with_retry(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\asyncio\__init__.py", line 189, in async_wrapped
+    return await copy(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\asyncio\__init__.py", line 111, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\asyncio\__init__.py", line 153, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\_utils.py", line 99, in inner
+    return call(*args, **kwargs)
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 400, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\asyncio\__init__.py", line 114, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayank\AppData\Local\Programs\Python\Python313\Lib\site-packages\langchain_google_genai\chat_models.py", line 232, in _achat_with_retry
+    raise ChatGoogleGenerativeAIError(
+        f"Invalid argument provided to Gemini: {e}"
+    ) from e
+langchain_google_genai.chat_models.ChatGoogleGenerativeAIError: Invalid argument provided to Gemini: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]

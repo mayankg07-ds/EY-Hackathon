@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     
     # Google AI
     GOOGLE_API_KEY: str = "dummy_key" # Placeholder
-    GEMINI_MODEL: str = "gemini-2.0-flash-exp"
+    GEMINI_MODEL: str = "gemini-1.5-flash"
     
     # LangSmith
     LANGSMITH_API_KEY: Optional[str] = None

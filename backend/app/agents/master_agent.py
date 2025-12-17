@@ -66,5 +66,12 @@ class MasterAgent:
             
         except Exception as e:
             # Fallback error handling
+            import traceback
+            error_trace = traceback.format_exc()
+            try:
+                with open("backend_error.log", "w") as f:
+                    f.write(f"Error: {e}\nTraceback:\n{error_trace}")
+            except:
+                pass
             print(f"Error in MasterAgent: {e}")
-            return "I apologize, but I'm having trouble processing your request right now. Could you please repeat that?"
+            return f"Sorry, I encountered an error: {str(e)}. Please try again."
